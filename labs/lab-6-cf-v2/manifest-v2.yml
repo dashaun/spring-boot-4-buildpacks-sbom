@@ -1,0 +1,18 @@
+---
+# v2 classic buildpack push. Source for this app lives in ../lab-5-buildpack-info.
+# Build the jar first: cd ../lab-5-buildpack-info && ./mvnw -DskipTests package
+applications:
+  - name: lab-5-buildpack-info-v2
+    memory: 1G
+    disk_quota: 1G
+    instances: 1
+    buildpacks:
+      - java_buildpack_offline
+    path: ../lab-5-buildpack-info/target/lab-5-buildpack-info-0.0.1-SNAPSHOT.jar
+    env:
+      SPRING_PROFILES_ACTIVE: cf
+      JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 25.+ } }'
+      # The contributor walks these roots inside the running container.
+      # Classic Java buildpack lays out the droplet under /home/vcap.
+      BUILDPACK_SBOM_SCAN_ROOTS: "/home/vcap/deps,/home/vcap/sbom,/home/vcap/app/META-INF/sbom,/sbom,/layers/sbom/launch"
+      ACTUATOR_PASSWORD: changeme

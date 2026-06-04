@@ -1,0 +1,17 @@
+---
+# v3 CNB push. The image was built by ../lab-5-buildpack-info/mvnw spring-boot:build-image
+# (Paketo Buildpacks) and pushed to docker.io. CF Diego runs the OCI image directly;
+# no buildpack is invoked at push time.
+applications:
+  - name: lab-5-buildpack-info-v3
+    memory: 1G
+    disk_quota: 1G
+    instances: 1
+    docker:
+      image: docker.io/dashaun/lab-5-buildpack-info:0.0.1-SNAPSHOT
+    env:
+      SPRING_PROFILES_ACTIVE: cf
+      # The contributor walks these roots inside the running container.
+      # Paketo writes per-buildpack SBOMs under /layers/sbom/launch.
+      BUILDPACK_SBOM_SCAN_ROOTS: "/layers/sbom/launch,/layers/sbom/build,/home/vcap/app/META-INF/sbom"
+      ACTUATOR_PASSWORD: changeme
