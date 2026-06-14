@@ -63,8 +63,3 @@ jwebserver -d "$(pwd)/docs" -p 8000
 ## Presenting
 
 Presenter cheatsheet lives in the **speaker notes of the deck itself** (press `S` in Reveal.js to open speaker view). The title slide carries pre-flight + setup; each lab's title slide carries its timing and paste-able demo commands.
-
-## Companion docs
-
-- [`CLAUDE.md`](./CLAUDE.md) — architecture & build commands (for AI coding assistants)
-- [`AGENTS.md`](./AGENTS.md) — per-lab build/test matrix
